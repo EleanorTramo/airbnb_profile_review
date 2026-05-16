@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airbnb AI Systems Analysis | Eleanor Tramountanas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF5A5F;
+    --coral-light: #FF7E82;
+    --coral-pale: #FFF0F0;
+    --dark: #1A1A2E;
+    --dark-mid: #2D2D44;
+    --gray: #6B7280;
+    --gray-light: #F3F4F6;
+    --gray-mid: #E5E7EB;
+    --white: #FFFFFF;
+    --text: #1F2937;
+    --text-light: #4B5563;
+    --accent-gold: #F59E0B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    color: var(--white);
+    padding: 80px 40px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,90,95,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,90,95,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--coral-light);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+
+  .hero h1 span {
+    color: var(--coral);
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 36px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .hero-meta-item .dot {
+    width: 6px; height: 6px;
+    background: var(--coral);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* NAV */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-mid);
+    padding: 0 40px;
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-inner a {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray);
+    text-decoration: none;
+    padding: 14px 16px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-inner a:hover {
+    color: var(--coral);
+    border-bottom-color: var(--coral);
+  }
+
+  /* LAYOUT */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* EXECUTIVE SUMMARY */
+  .exec-summary {
+    background: linear-gradient(135deg, var(--coral-pale) 0%, #fff 60%);
+    border-left: 4px solid var(--coral);
+    border-radius: 0 12px 12px 0;
+    padding: 36px 40px;
+    margin: 48px 0;
+  }
+
+  .exec-summary h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 14px;
+    color: var(--dark);
+  }
+
+  .exec-summary p {
+    color: var(--text-light);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* KEY FINDINGS */
+  .key-findings {
+    background: var(--dark);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    margin: 0 0 56px;
+  }
+
+  .key-findings h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 28px;
+    color: var(--coral-light);
+  }
+
+  .findings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .finding-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .finding-card .finding-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .finding-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  .finding-card strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  /* SECTION CARDS */
+  .section-card {
+    background: var(--white);
+    border: 1px solid var(--gray-mid);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+
+  .section-card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .section-icon {
+    width: 48px; height: 48px;
+    background: var(--coral-pale);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .section-title-group {
+    flex: 1;
+  }
+
+  .section-step {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  .section-body {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+
+  .section-body p + p {
+    margin-top: 14px;
+  }
+
+  /* MY ANALYSIS BOX */
+  .my-analysis {
+    background: var(--gray-light);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-top: 24px;
+  }
+
+  .my-analysis-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 10px;
+  }
+
+  .my-analysis p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  .my-analysis p + p {
+    margin-top: 10px;
+  }
+
+  /* LISTING CARD */
+  .listing-card {
+    background: var(--white);
+    border: 2px solid var(--gray-mid);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+  }
+
+  .listing-card .listing-title {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .listing-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--gray-mid);
+    margin: 24px 0;
+  }
+
+  /* RECOMMENDATION HIGHLIGHT */
+  .recommendation-box {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 28px;
+  }
+
+  .recommendation-box .rec-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--coral-light);
+    margin-bottom: 8px;
+  }
+
+  .recommendation-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .recommendation-box p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .recommendation-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    padding: 48px 40px;
+    margin-top: 80px;
+  }
+
+  .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 24px;
+  }
+
+  .footer-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-links a:hover {
+    color: var(--coral-light);
+  }
+
+  .footer-course {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-inner { animation: fadeUp 0.6s ease both; }
+  .exec-summary { animation: fadeUp 0.6s 0.1s ease both; }
+  .key-findings { animation: fadeUp 0.6s 0.2s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero, .page, footer { padding-left: 20px; padding-right: 20px; }
+    .sticky-nav { padding: 0 20px; }
+    .section-card, .key-findings, .recommendation-box { padding: 28px 24px; }
+    .exec-summary { padding: 28px 24px; }
+    .findings-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Portfolio Case Study · MIS 432</div>
+    <h1>Airbnb AI Systems Analysis:<br><span>New Host Evaluation — Valencia, Spain</span></h1>
+    <div class="hero-subtitle">MIS 432 · AI in Business · Western Washington University</div>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="dot"></span> Eleanor Tramountanas</div>
+      <div class="hero-meta-item"><span class="dot"></span> 7 AI Systems Evaluated</div>
+      <div class="hero-meta-item"><span class="dot"></span> Hybrid Approach Recommended</div>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#summary">Summary</a>
+    <a href="#s1">Matching</a>
+    <a href="#s2">Embeddings</a>
+    <a href="#s3">Smart Pricing</a>
+    <a href="#s4">Support</a>
+    <a href="#s5">GenAI</a>
+    <a href="#s6">Regulatory</a>
+    <a href="#s7">Decision</a>
+  </div>
+</nav>
+
+<main class="page">
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section id="summary">
+    <div class="exec-summary">
+      <h2>Executive Summary</h2>
+      <p>This case study evaluates how Airbnb's AI systems would handle a new host listing in Valencia, Spain — a market under significant regulatory pressure. I analyzed six core systems: guest-listing matching, embedding-based clustering, Smart Pricing, hybrid model interpretability, generative AI content tools, and regulatory risk across four global cities. The analysis found that while Airbnb's AI offers powerful tools for visibility and pricing, it introduces meaningful platform dependency and operates in a market whose regulatory trajectory is trending toward restriction. My recommendation is a hybrid approach: list on Airbnb during peak summer months targeting families, and rent long-term to a local tenant in the off-season to maintain a consistent financial baseline.</p>
+    </div>
+  </section>
+
+  <!-- KEY FINDINGS -->
+  <div class="key-findings">
+    <h2>Key Findings</h2>
+    <div class="findings-grid">
+      <div class="finding-card">
+        <div class="finding-icon">🤝</div>
+        <strong>Platform Controls Visibility</strong>
+        <p>Airbnb's matching AI — not the host — decides which guests see a listing. Hosts give up direct control the moment they list.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-icon">📍</div>
+        <strong>Competitors Aren't Nearby</strong>
+        <p>Elena's real competition is defined by audience overlap, not geography. Her 2BR competes with studios across town that attract the same guests.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-icon">💰</div>
+        <strong>Revenue Parity Under the Cap</strong>
+        <p>At €120/night under Valencia's 90-day cap, Airbnb produces €10,800 — identical to a long-term tenant, before costs and management time.</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-icon">⚖️</div>
+        <strong>Regulations Are Tightening</strong>
+        <p>Barcelona, Berlin, and Mexico City all moved from caps to stricter enforcement. Valencia is following the same trajectory.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 1: MATCHING -->
+  <section id="s1">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🤝</div>
+        <div class="section-title-group">
+          <div class="section-step">Step 1</div>
+          <div class="section-title">Matching System Evaluation</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>The matching exercise was straightforward when guest descriptions were clear — Sofia needed wifi and a desk, the Martins needed a pool and space for kids. It would've gotten much harder if the descriptions were vaguer. Real guests don't write "I'm a digital nomad who needs fiber internet and a standing desk" — they search "Valencia month stay" and start clicking. That gap between what people say and what they actually want is exactly where human matching breaks down.</p>
+        <p>Airbnb's AI sidesteps that problem entirely. Instead of reading descriptions, it watches behavior — what guests click, how long they linger on a listing, what they ultimately book. That behavioral data is far more honest than any written profile. A guest who skips every "family-friendly" listing and books a rooftop loft three trips in a row is telling the system something no description ever could.</p>
+        <p>For Elena, that's both the appeal and the risk. Airbnb's AI will decide which guests even see her listing — she doesn't get a say. If the algorithm clusters her apartment with family rentals when she'd rather host digital nomads, her bookings suffer and she can't easily fix it. A long-term tenant means she controls that relationship directly. No black box between her and her income.</p>
+      </div>
+      <div class="my-analysis">
+        <div class="my-analysis-label">My Analysis</div>
+        <p>It's the same problem TikTok creators face. You can post great content and get 200 views while someone similar gets 50,000 — because the algorithm decided, not the quality. The lesson for anyone building on someone else's platform: your success depends on a system you can't fully see or control. It is essential to already know that fact going in.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: EMBEDDINGS -->
+  <section id="s2">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">📍</div>
+        <div class="section-title-group">
+          <div class="section-step">Step 2</div>
+          <div class="section-title">Embedding & Positioning Analysis</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>I recommended positioning Elena's apartment as a remote work listing — adding a dedicated desk, upgrading the wifi, and photographing the workspace. On the embedding map, her listing moved into a cluster dominated by studios and one-bedrooms, sitting alongside other nomad-friendly and couple-oriented places. That was actually surprising. Elena has a two-bedroom, but her real competitors aren't other two-bedrooms nearby — they're smaller, cheaper apartments that attract the same solo travelers and digital nomads. Budget-wise, she's competitive for a single person willing to pay a little more for extra space.</p>
+        <p>The risk is clear though: by targeting nomads and couples, Elena is essentially giving up families. A two-bedroom is a natural fit for a family of four, and that segment could carry her through slower seasons when solo travelers are less active. If nomad demand dips in winter, she has fewer fallback options.</p>
+      </div>
+      <div class="my-analysis">
+        <div class="my-analysis-label">My Analysis</div>
+        <p>The LinkedIn parallel makes this concrete. If a classmate with a nearly identical resume is getting 10x more recruiter views, the algorithm is picking up on something behavioral — keywords that match what recruiters actually search, endorsements, activity signals. The fix isn't to copy her profile, it's to close the gap with information that's true and unique to you. Airbnb's AI works the same way: Elena can't fake her cluster, but she can feed the algorithm better signals by being deliberate about how she presents her listing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: SMART PRICING -->
+  <section id="s3">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">💰</div>
+        <div class="section-title-group">
+          <div class="section-step">Step 3</div>
+          <div class="section-title">Smart Pricing Evaluation</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Testing Smart Pricing across five scenarios: I matched the algorithm on every suggestion and ended up with €322 total — the same as Smart Pricing would have earned. Honestly, I didn't disagree with any of its suggestions, not because I was confident they were right, but because I don't have enough market knowledge to know what a Valencia apartment should cost on a Tuesday in February. That's exactly what makes Smart Pricing useful. It wasn't always accurate (the weekend and festival week both came back empty), but it can still do a better job estimating value than a first-time host guessing from scratch.</p>
+        <p>Where Elena might want to override is in high-demand scenarios. The festival week at €145 went unbooked. If she has local knowledge — knowing when Valencia's beach crowd actually peaks, or which events draw late bookers — she could adjust manually and potentially convert those empty nights.</p>
+      </div>
+      <div class="my-analysis">
+        <div class="my-analysis-label">My Analysis</div>
+        <p>On the platform incentive question: Smart Pricing optimizes for bookings, and every booking earns Airbnb a commission. That's different from Uber's surge pricing, where drivers are physically working harder through chaotic high-demand events and the extra pay reflects real effort. Airbnb's surge is more straightforwardly capitalistic — the apartment doesn't work harder during a festival. Elena should treat Smart Pricing as a useful starting point, not a neutral advisor.</p>
+        <p>Under the 90-day cap at €120/night, Airbnb produces €10,800 — identical to a long-term tenant at €900/month, before accounting for cleaning costs and management time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: SUPPORT -->
+  <section id="s4">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">📞</div>
+        <div class="section-title-group">
+          <div class="section-step">Step 4</div>
+          <div class="section-title">Support Escalation Response</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>A Superhost named Maria contacted support, angry that Smart Pricing dropped her Saturday rate to €62. Using the hybrid model breakdown, I diagnosed the issue: three factors hit simultaneously — winter low season (−€15), a last-minute booking date for the following day (−€18), and oversupply with 38 of 62 nearby listings sitting empty (−€5). The Saturday premium (+€18) was still applied, but couldn't overcome the combined weight of those three factors.</p>
+        <p>This is what makes Airbnb's hybrid model valuable: because humans designed the structure (base rate + adjustments), support agents can explain exactly why the system made a call. A pure black box would only say "the algorithm suggested €62" — and Maria would have no reason to trust it.</p>
+      </div>
+      <div class="my-analysis">
+        <div class="my-analysis-label">My Analysis — Direct Response to Maria</div>
+        <p>Maria, I completely understand the frustration — Saturdays are usually your strongest night, so a drop to €62 feels wrong. Here's what happened: three factors hit at once. It's winter, so demand is low across the board. The date is tomorrow, which triggers a last-minute discount to improve your chances of booking anything at all. And right now, 38 of the 62 listings in your area are empty — a lot of competition for not many guests. The Saturday premium is still in there (+€18), but those three factors outweighed it. You can always override Smart Pricing and set your own rate — that option is always yours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5: GENAI -->
+  <section id="s5">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">✍️</div>
+        <div class="section-title-group">
+          <div class="section-step">Step 5</div>
+          <div class="section-title">GenAI Content Audit</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>I used Claude to draft a listing description for Elena's apartment, evaluated the output, gave specific feedback, and revised it to target families — the guest segment that best fits a two-bedroom apartment during peak summer season. The first draft was decent but generic. The revision improved significantly after I specified the tone, the target audience, and what the first version was missing.</p>
+      </div>
+
+      <div class="listing-card">
+        <div class="listing-title">🏖️ Beach Family Escape | Rooftop & Ruzafa Fun</div>
+        <p>Pack the family and head to Ruzafa — one of Valencia's most vibrant neighborhoods, packed with local restaurants, street life, and things to explore. The beach is just a 10-minute walk away, perfect for a full day in the sun before coming home to unwind.</p>
+        <br>
+        <p>The apartment has two bedrooms and fits up to four guests comfortably. The renovated kitchen means you can cook real meals instead of eating out every night. After a long beach day, the rooftop terrace is the perfect spot to relax and watch the city wind down.</p>
+        <br>
+        <p>Fast wifi keeps everyone connected. No pool or parking, but you won't need a car — everything is walkable. Available year-round. Come enjoy Valencia the way locals do.</p>
+      </div>
+
+      <div class="my-analysis">
+        <div class="my-analysis-label">My Analysis</div>
+        <p>I told Claude that I wanted to target families, and that the description needed to include the essence of fun, relaxation, and family vacation — as well as feel personable. The first version was generic, but this version was specific enough to feel human.</p>
+        <p>Submitting AI-generated work without checking it is like telling someone else to do your assignment and not bothering to check if they completed it. This type of carelessness will get you fired. If the first answer from Claude was submitted, there would've been nothing about the place that would've stood out. A generic description will be exactly that to the people reading it — generic. People want to have fun and go to interesting places. A generic listing will not beat out the competition in any way.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6: REGULATORY -->
+  <section id="s6">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon">⚖️</div>
+        <div class="section-title-group">
+          <div class="section-step">Step 6</div>
+          <div class="section-title">Regulatory Risk Assessment</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Valencia currently has 28,000 Airbnb listings and has seen rent rise 38% for local residents. In response, the city introduced a 90-day annual cap in 2025. At Elena's rate of €120/night, that cap produces exactly €10,800 in projected Airbnb revenue — the same as a long-term tenant at €900/month. Before accounting for cleaning costs, supplies, and the time spent managing guests, Airbnb already loses its financial edge.</p>
+        <p>The trajectory points toward tighter restrictions, not looser ones. Barcelona revoked all short-term rental licenses by 2028. Berlin requires strict permits and enforces a 90-day cap. Mexico City doubled citizen rent before stepping in with a 180-day cap. Valencia is following the same pattern — as Airbnb continues driving up local housing costs, political pressure to restrict it will grow.</p>
+        <p>The risk scenario is straightforward: if Valencia tightens the cap to 60 days, Elena's Airbnb revenue drops to roughly €7,200 — well below what a long-term tenant pays. A full ban would leave her scrambling to find a tenant mid-year with no backup plan in place.</p>
+      </div>
+      <div class="my-analysis">
+        <div class="my-analysis-label">My Analysis</div>
+        <p>Valencia will continue to see higher rent for its citizens over time if Airbnb runs smoothly — that's exactly the pattern that triggered crackdowns in Barcelona and Berlin. Elena shouldn't build her financial plan around a regulatory environment that is actively shifting against short-term rentals. The hybrid approach captures Airbnb's upside in peak season without betting everything on a platform whose future in this market is uncertain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7: RECOMMENDATION -->
+  <section id="s7">
+    <div class="recommendation-box">
+      <div class="rec-label">Step 7 · Final Recommendation</div>
+      <h3>The Decision: Hybrid Approach</h3>
+      <p>Elena, my recommendation is to go hybrid — list on Airbnb during peak vacation seasons like summer and rent long-term to a local tenant in the off-months.</p>
+      <p>Here's why: the numbers at first look equal. At €120/night under Valencia's 90-day cap, Airbnb produces €10,800 — the same as a long-term tenant at €900/month. But that's before cleaning costs, supplies, and the hours spent managing guests. Airbnb stops making financial sense the moment you factor in the real labor behind it. Long-term rental, on the other hand, leaves money on the table during summer when families are actively searching for exactly what your apartment offers — two bedrooms, a rooftop terrace, and a 10-minute walk to the beach.</p>
+      <p>The regulatory environment makes full commitment to Airbnb risky. Barcelona is eliminating short-term rentals entirely by 2028. Berlin and Mexico City have both tightened caps after seeing rent spike for local residents. Valencia is following the same pattern — 38% rent growth and a 90-day cap already in place. If that cap tightens to 60 days, Airbnb revenue drops to around €7,200. A hybrid approach means that risk never wipes you out completely.</p>
+      <p>The one large factor you're giving up is simplicity. Managing two different arrangements takes more coordination than either option alone. You'll also need a strong listing targeting families to compete during peak season, since Airbnb's algorithm decides your visibility and generic listings get buried.</p>
+      <p>Go in with realistic expectations, price smart in the summer season, and keep a long-term tenant as your financial basis. That's the most honest path forward given everything we know right now.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-name">Eleanor Tramountanas</div>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:tramoue@wwu.edu">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        tramoue@wwu.edu
+      </a>
+      <a href="https://www.linkedin.com/in/eleanortramo" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/eleanortramo
+      </a>
+    </div>
+  </div>
+  <div class="footer-course">MIS 432 · AI in Business · Western Washington University · College of Business and Economics</div>
+</footer>
+
+</body>
+</html>
